@@ -33,6 +33,14 @@
   ],
   "rewrites": [
     {
+      "source": "/writings/galaxy-morphology",
+      "destination": "/share/writings/galaxy-morphology.html"
+    },
+    {
+      "source": "/writings/galaxy-morphology/",
+      "destination": "/share/writings/galaxy-morphology.html"
+    },
+    {
       "source": "/writings/deepseek-v3-from-scratch",
       "destination": "/share/writings/deepseek-v3-from-scratch.html"
     },

@@ -10,7 +10,7 @@
  *   hidden      hidden everywhere, localhost included
  *   comingSoon  the page (title, date, hero, overview) is public with "Coming
  *               soon" in place of the article; localhost shows the full text
- *   hero        { kind: "title-card", title, subtitle?, background?: "life" | "frontier" | "latent" }
+ *   hero        { kind: "title-card", title, subtitle?, background?: "life" | "frontier" | "latent" | "survey" }
  *               an animated title card above the article (src/js/title-card.js)
  *   overview    { details: [{ label, value, note?, url? }], text }
  *               a Details / Overview block under the hero; a detail with a `url`
@@ -24,6 +24,25 @@
  */
 
 const BLOG_POSTS = [
+  {
+    section: "blog",
+    slug: "galaxy-morphology",
+    title: "Specializing Qwen for Galaxy Morphology",
+    date: "2026-12",
+    summary:
+      "Post-training Qwen3.5-4B to recognize galaxy shapes.",
+    file: "/content/blog/galaxy-morphology.md",
+    hero: { kind: "title-card", title: "Galaxy Morphology", background: "survey" },
+    overview: {
+      details: [
+        { label: "Model", value: "Qwen3.5-4B" },
+        { label: "Code", value: "GitHub", url: "https://github.com/willcagas/galaxy-morphology" },
+        { label: "Demo", value: "Galaxy Field Test", url: "https://galaxy-morphology.vercel.app/" }
+      ],
+      text:
+        "I post-trained Qwen3.5-4B with decision training (RLCD) to recognize eight galaxy shapes. On 320 held-out Galaxy Zoo photos, Qwen’s accuracy rose from 28.4% to 67.5%, ahead of GPT-6 Astra, Claude Opus 5.5 and Gemini 4 Carbon."
+    }
+  },
   {
     section: "blog",
     slug: "deepseek-v3-from-scratch",

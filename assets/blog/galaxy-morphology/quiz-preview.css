@@ -1,0 +1,47 @@
+.galaxy-quiz {
+  display: grid;
+  grid-template-columns: minmax(126px, 0.8fr) minmax(0, 1.5fr);
+  gap: clamp(18px, 4vw, 30px);
+  align-items: center;
+  padding: 20px 0;
+  border-block: 1px solid var(--color-border);
+}
+.galaxy-quiz > img { width: 100%; height: auto; max-width: 224px; border-radius: 2px; }
+.galaxy-quiz fieldset { border: 0; min-width: 0; }
+.galaxy-quiz legend, .galaxy-quiz-answer strong {
+  padding: 0;
+  margin-bottom: 12px;
+  color: var(--color-text);
+  font: 500 23px/1.15 "Newsreader", Georgia, serif;
+}
+.galaxy-quiz-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.galaxy-quiz-choices label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid #cfc8c0;
+  border-radius: 3px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-align: left;
+  font: 400 13px/1.3 var(--font-family-sans);
+  cursor: pointer;
+}
+.galaxy-quiz-choices label:hover, .galaxy-quiz-choices label:focus-within {
+  border-color: #8e3f54;
+  color: #8e3f54;
+}
+.galaxy-quiz-choices input { margin: 0; accent-color: #8e3f54; }
+.galaxy-quiz-choices label:has(:checked) { border-color: #8e3f54; }
+.galaxy-quiz-answer { display: none; margin-top: 14px; }
+.galaxy-quiz:has(input:checked) .galaxy-quiz-answer { display: block; }
+.galaxy-quiz .galaxy-quiz-correct { display: none; }
+.galaxy-quiz:has(input[value="Merger"]:checked) .galaxy-quiz-correct { display: block; }
+.blog-post-body .galaxy-quiz-answer p { margin: 0; }
+@media (max-width: 520px) {
+  .galaxy-quiz { grid-template-columns: 1fr; }
+  .galaxy-quiz > img { max-width: 180px; margin-inline: auto; }
+  .galaxy-quiz-choices label { min-height: 44px; }
+}

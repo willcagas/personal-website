@@ -1,3 +1,5 @@
+import { createSurveyPlate } from './survey-plate.js';
+
 /**
  * Title card — a wordmark over an animated background, chosen per post:
  *
@@ -553,7 +555,7 @@ function createLatent(W, H, dpr, { minimal = false } = {}) {
   return { step, draw };
 }
 
-const BACKGROUNDS = { life: createLife, frontier: createFrontier, latent: createLatent };
+const BACKGROUNDS = { life: createLife, frontier: createFrontier, latent: createLatent, survey: createSurveyPlate };
 
 /* ───────────── Mounting ───────────── */
 
@@ -562,6 +564,7 @@ let activeInstances = [];
 class TitleCard {
   constructor(root) {
     this.root = root;
+    this.draw = this.draw.bind(this);
     this.canvas = root.querySelector('canvas');
     this.ctx = this.canvas.getContext('2d');
     this.toggle = root.querySelector('[data-hero-toggle]');
@@ -611,12 +614,15 @@ class TitleCard {
     this.canvas.height = Math.round(this.h * this.dpr);
     // Backgrounds are laid out for the card's size, so a new size starts a fresh one
     // Minimal cards (small thumbnails) draw no text
-    this.field = this.create(this.w, this.h, this.dpr, { minimal: this.root.dataset.minimal === 'true' });
+    this.field = this.create(this.w, this.h, this.dpr, {
+      minimal: this.root.dataset.minimal === 'true',
+      redraw: this.draw
+    });
     this.draw();
   }
 
   draw() {
-    if (!this.field) return;
+    if (this.destroyed || !this.field) return;
     this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this.field.draw(this.ctx);
   }
