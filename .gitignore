@@ -4,6 +4,9 @@
 
 # Draft writings (kept local until published; see `draft: true` in src/js/writings.js)
 content/blog/llm-driven-evolutionary-ai.md
+content/blog/reward-only-rl-chess.md
+assets/blog/galaxy-morphology/barred-spiral.png
+assets/blog/galaxy-morphology/shape-pairs.png
 assets/blog/evolutionary-ai/
 
 # Design sketches kept on hand, not part of the site

@@ -8,6 +8,7 @@
  *   draft       shown only on localhost; elsewhere its URL is "Not found".
  *               Draft markdown is gitignored, so unfinished prose never ships.
  *   hidden      hidden everywhere, localhost included
+ *   unlisted    omit a blog post from listings while keeping its direct link
  *   comingSoon  the page (title, date, hero, overview) is public with "Coming
  *               soon" in place of the article; localhost shows the full text
  *   hero        { kind: "title-card", title, subtitle?, background?: "life" | "frontier" | "latent" | "survey" }
@@ -41,6 +42,26 @@ const BLOG_POSTS = [
       ],
       text:
         "I post-trained Qwen3.5-4B with decision training (RLCD) to recognize eight galaxy shapes. On 320 held-out Galaxy Zoo photos, Qwen’s accuracy rose from 28.4% to 67.5%, ahead of GPT-6 Astra, Claude Opus 5.5 and Gemini 4 Carbon."
+    }
+  },
+  {
+    section: "blog",
+    slug: "reward-only-rl-chess",
+    title: "Pure RL Post-Training for Chess LLMs",
+    date: "2026-11",
+    summary:
+      "Post-training an open model on chess with nothing but a reward, on a small budget.",
+    file: "/content/blog/reward-only-rl-chess.md",
+    draft: true,
+    unlisted: true,
+    overview: {
+      details: [
+        { label: "Model", value: "DeepSeek V4.1 Flash" },
+        { label: "Platform", value: "Trajectory", url: "https://www.trajectory.ai" },
+        { label: "Benchmark", value: "LLM Chess Benchmark", url: "https://chessbenchllm.onrender.com" }
+      ],
+      text:
+        "I trained DeepSeek V4.1 Flash on <a href=\"https://www.trajectory.ai\" target=\"_blank\" rel=\"noopener noreferrer\">Trajectory</a> using Stockfish rewards, with reasoning off. This post covers the gains, the plateau, and what the follow-up experiments revealed."
     }
   },
   {
@@ -149,7 +170,7 @@ function sortByDate(posts) {
 }
 
 export function getBlogPosts() {
-  return sortByDate(visible(BLOG_POSTS));
+  return sortByDate(visible(BLOG_POSTS).filter((post) => !post.unlisted));
 }
 
 export function getResearchPosts() {

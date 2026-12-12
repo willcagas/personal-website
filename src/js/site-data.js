@@ -119,7 +119,7 @@ export const SITE = {
     {
       title: 'Sword Power Tycoon',
       url: 'https://www.roblox.com/games/6937615628/Sword-Power-Tycoon',
-      detail: 'A Roblox tycoon game.',
+      detail: 'A Roblox tycoon game. Built sword powers and abilities.',
       stat: '19M+ plays, 36K+ favourites',
       media: { image: '/assets/projects/sword-power-tycoon.jpg' }
     }
